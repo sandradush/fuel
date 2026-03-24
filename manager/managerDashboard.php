@@ -563,7 +563,7 @@ echo "<script>window.alert('Oooops You Must Login First');window.location='../in
 					</h4>
 
 					<p class="stext-107 cl7 size-201">
-						Any questions? Let us know in An Sp Station , Kigali , Rwanda, Kanombe District or call us on (+250) 783630040
+						Any questions? Let us know in An Sp Station , Kigali , Rwanda, Nyarungenge District or call us on (+250) 794496412
 					</p>
 					
 				</div>
@@ -614,7 +614,7 @@ echo "<script>window.alert('Oooops You Must Login First');window.location='../in
 					</div>
 					<p class="stext-107 cl6 text-right">
 						<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-						Designed by <a href="http://sp.co.rw/" target="_blank">UMUTONIWASE Diane</a>
+						Designed by <a href="http://sp.co.rw/" target="_blank"> JEAN Philippe.A </a>
 
 					</p>
 				</div>

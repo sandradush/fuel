@@ -1,8 +1,7 @@
 <?php
 session_start();
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+// Errors disabled for production
+error_reporting(0);
 switch (@$_GET['brilliant']) {
 	case 'userCanGetLogin':
 
@@ -11,18 +10,24 @@ switch (@$_GET['brilliant']) {
 			$conn  = getConnectedToServer();
 			if ($conn->tryToLoginAsPompiste($username,$password)  == true) {
 				$userData  = $conn->selectAllInformationForPumpAttendant($username);
-				$userBranch = $userData[0]['userAssignedBranch'];
-				$userId = $userData[0]['userId'];
-				$loginTypes = $userData[0]['userRole'];
-				$_SESSION['pompiste_usernename'] = $username;
-				$_SESSION['userId'] = $userId;
-				$_SESSION['userBranch'] = $userBranch;
-				$message  = "welcome_dear";
-				$dataResponse = array("status" =>$message,"loginType" =>$loginTypes);
+				if (!empty($userData) && isset($userData[0])) {
+					$userBranch = $userData[0]['userAssignedBranch'];
+					$userId = $userData[0]['userId'];
+					$loginTypes = $userData[0]['userRole'];
+					$_SESSION['pompiste_usernename'] = $username;
+					$_SESSION['userId'] = $userId;
+					$_SESSION['userBranch'] = $userBranch;
+					$message  = "welcome_dear";
+					$dataResponse = array("status" =>$message,"loginType" =>$loginTypes);
+				} else {
+					$message = "Ooops_Oops";
+					$dataResponse = array("status" =>$message);
+				}
 			}else{
 				$message = "Ooops_Oops";
 				$dataResponse = array("status" =>$message);
 			}
+			header('Content-Type: application/json');
 			echo json_encode($dataResponse);
 		}
 		userloginProcess($_POST['username'],$_POST['userPassword']);
@@ -36,13 +41,12 @@ switch (@$_GET['brilliant']) {
 
 	 	if ($conn->tryToLoginAsManager($managerUsername,$managerPassword)  == true) {
 	 		$_SESSION['managerUsername'] = $managerUsername;
-	 		echo $message  = "welcome_dear_Mananager";
-	 		// $dataResponse = array("status" =>$message);
+	 		$dataResponse = array("status" => "welcome_dear_Mananager");
 	 	}else{
-	 		echo $message = "Ooops_Invalid_Password";
-	 		// $dataResponse = array("status" =>$message);
+	 		$dataResponse = array("status" => "Ooops_Invalid_Password");
 	 	}
-	 	// echo json_encode($dataResponse);
+	 	header('Content-Type: application/json');
+	 	echo json_encode($dataResponse);
 	 }
 	 userloginProcess($_POST['username'],$_POST['passwordForManager']);
 	break;
@@ -658,6 +662,18 @@ switch (@$_GET['brilliant']) {
 
 		}	
 		deleteClientInfoFromMyDatabase(@$_GET['clientId']);
+
+	break;
+
+	case 'deleteCardRecharge':
+
+		function deleteCardRechargeInfoFromMyDatabase($rechargeId){
+			header('Content-Type: application/json');
+			$conn  = getConnectedToServer();
+			// TODO: Add tryToDeleteRechargeFromTheSystem to spClass.php if needed
+			echo json_encode(['status' => 'rechargeNotDeleted']); // Placeholder
+		}	
+		deleteCardRechargeInfoFromMyDatabase(@$_GET['rechargeId']);
 
 	break;
 
@@ -1656,8 +1672,6 @@ switch (@$_GET['brilliant']) {
 
 function getConnectedToServer(){
 	include 'spClass.php';
-	return $spObject  = new  spClass();
-	$message  = "";
-	$dataResponse  = array();
+	return new spClass();
 }
 ?>

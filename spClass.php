@@ -60,6 +60,25 @@
 			}
 		}
 
+		public function tryToLoginAsSupervisor($username,$userPassword){
+			try {
+				 $this->query  = "select * from users where userName =? and userPassword=? and userRole='supervisor'";
+				 $this->statement  = $this->conn->prepare($this->query);
+				 $this->statement->bindParam(1,$username);
+				 $this->statement->bindParam(2,$userPassword);
+				 $this->statement->execute();
+				 
+				 if ($this->statement->rowCount() > 0) {
+				 	return true;
+				 }else{
+				 	return false;
+				 }
+
+			} catch (Exception $e) {
+				echo $e->getMessage();
+			}
+		}
+
 
 		public function tryToAccessClientListFor2Days($todayDate,$doneBy){
 			try {
@@ -68,17 +87,14 @@
 				 $this->statement->bindParam(1,$todayDate);
 				 $this->statement->bindParam(2,$doneBy);
 				 $this->statement->execute();
-				 $arrayOfClient[]  = array();
+				 $result = $this->statement->fetchAll(PDO::FETCH_ASSOC);
+				 return $result ?: [];
 
-				 while ($data  = $this->statement->fetchAll()) {
-				 	$arrayOfClient  = $data;
-				 }
-				 return $arrayOfClient;
-
-			} catch (Exception $e) {
-				echo $e->getMessage();
+			} catch (PDOException $e) {
+				error_log("DB Error in tryToAccessClientListFor2Days: " . $e->getMessage());
+				return ['error' => 'Database error'];
 			}
-		}		
+		}	
 
 		public function tryToAccessRechargeListFor2Days($todayDate,$doneBy){
 			try {
@@ -87,17 +103,14 @@
 				 $this->statement->bindParam(1,$todayDate);
 				 $this->statement->bindParam(2,$doneBy);
 				 $this->statement->execute();
-				 $arrayOfRecharges[]  = array();
+				 $result = $this->statement->fetchAll(PDO::FETCH_ASSOC);
+				 return $result ?: [];
 
-				 while ($data  = $this->statement->fetchAll()) {
-				 	$arrayOfRecharges  = $data;
-				 }
-				 return $arrayOfRecharges;
-
-			} catch (Exception $e) {
-				echo $e->getMessage();
+			} catch (PDOException $e) {
+				error_log("DB Error in tryToAccessRechargeListFor2Days: " . $e->getMessage());
+				return ['error' => 'Database error'];
 			}
-		}		
+		}	
 
 
 		public function tryToAccessClientRecentListoForOurClient($doneBy){
@@ -106,17 +119,14 @@
 				 $this->statement  = $this->conn->prepare($this->query);
 				 $this->statement->bindParam(1,$doneBy);
 				 $this->statement->execute();
-				 $arrayOfClient[]  = array();
+				 $result = $this->statement->fetchAll(PDO::FETCH_ASSOC);
+				 return $result ?: [];
 
-				 while ($data  = $this->statement->fetchAll()) {
-				 	$arrayOfClient  = $data;
-				 }
-				 return $arrayOfClient;
-
-			} catch (Exception $e) {
-				echo $e->getMessage();
+			} catch (PDOException $e) {
+				error_log("DB Error in tryToAccessClientRecentListoForOurClient: " . $e->getMessage());
+				return ['error' => 'Database error'];
 			}
-		}		
+		}	
 
 
 		public function tryToAccessRechargeRecentListoForOurRecharge($doneBy){
@@ -125,34 +135,28 @@
 				 $this->statement  = $this->conn->prepare($this->query);
 				 $this->statement->bindParam(1,$doneBy);
 				 $this->statement->execute();
-				 $arrayOfClient[]  = array();
+				 $result = $this->statement->fetchAll(PDO::FETCH_ASSOC);
+				 return $result ?: [];
 
-				 while ($data  = $this->statement->fetchAll()) {
-				 	$arrayOfClient  = $data;
-				 }
-				 return $arrayOfClient;
-
-			} catch (Exception $e) {
-				echo $e->getMessage();
+			} catch (PDOException $e) {
+				error_log("DB Error in tryToAccessRechargeRecentListoForOurRecharge: " . $e->getMessage());
+				return ['error' => 'Database error'];
 			}
 		}
 
 
 		public function tryToAccessInformationOfSingleClient($clientId){
 			try {
-				$this->query  = "select * from clients where clientld  =?";
+				$this->query  = "select * from clients where clientId  =?";
 				 $this->statement  = $this->conn->prepare($this->query);
 				 $this->statement->bindParam(1,$clientId);
 				 $this->statement->execute();
-				 $arrayOfClient[]  = array();
+				 $result = $this->statement->fetchAll(PDO::FETCH_ASSOC);
+				 return $result ?: [];
 
-				 while ($data  = $this->statement->fetchAll()) {
-				 	$arrayOfClient  = $data;
-				 }
-				 return $arrayOfClient;
-
-			} catch (Exception $e) {
-				echo $e->getMessage();
+			} catch (PDOException $e) {
+				error_log("DB Error in tryToAccessInformationOfSingleClient: " . $e->getMessage());
+				return ['error' => 'Database error'];
 			}
 		}
 
@@ -191,17 +195,14 @@
 				 $this->statement  = $this->conn->prepare($this->query);
 				 $this->statement->bindParam(1,$superUsername);
 				 $this->statement->execute();
-				 $arrayOfFuel  = array();
-
-				 while ($data  = $this->statement->fetchAll()) {
-				 	$arrayOfClient  = $data;
-				 }
-				 return $arrayOfClient;
+				 $result = $this->statement->fetchAll(PDO::FETCH_ASSOC);
+				 return $result ?: [];
 						
-			}catch (Exception $e) {
-				echo $e->getMessage();
+			}catch (PDOException $e) {
+				error_log("DB Error in tryToAccessfuelInTheStock: " . $e->getMessage());
+				return ['error' => 'Database error'];
 			}		
-		}		
+		}	
 
 		public function tryToAccessAllInformationRegardToTheSelectedFuel($fuelName){
 			try {
@@ -209,17 +210,14 @@
 				 $this->statement  = $this->conn->prepare($this->query);
 				 $this->statement->bindParam(1,$fuelName);
 				 $this->statement->execute();
-				 $arrayOfFuel  = array();
-
-				 while ($data  = $this->statement->fetchAll()) {
-				 	$arrayOfClient  = $data;
-				 }
-				 return $arrayOfClient;
+				 $result = $this->statement->fetchAll(PDO::FETCH_ASSOC);
+				 return $result ?: [];
 						
-			}catch (Exception $e) {
-				echo $e->getMessage();
+			}catch (PDOException $e) {
+				error_log("DB Error in tryToAccessAllInformationRegardToTheSelectedFuel: " . $e->getMessage());
+				return ['error' => 'Database error'];
 			}		
-		}		
+		}	
 
 
 		public function tryToAccessAllInformationRegardToTheTappedCard($cardId){
@@ -307,7 +305,7 @@
 
 		public function tryToUpdateExistingClientOnTable($cFullName,$cPhone,$cVehicle,$cPlateNumber,$fuelGetConsumed,$literUserTake,$fuelPrice,$total,$bookedId){
 			try {
-				 $this->query  = "update clients set clientNames=?,clientPhone=?,clientvehicleType=?,clientVehiclePlate=?,fuelConsumed=?,fuelLitle=?,fuelPrice=?,total=? where clientld =?";
+				 $this->query  = "update clients set clientNames=?,clientPhone=?,clientvehicleType=?,clientVehiclePlate=?,fuelConsumed=?,fuelLitle=?,fuelPrice=?,total=? where clientId =?";
 				 $this->statement  = $this->conn->prepare($this->query);
 				 $this->statement->bindParam(1,$cFullName);
 				 $this->statement->bindParam(2,$cPhone);
@@ -327,8 +325,9 @@
 				 
 
 						
-			}catch (Exception $e) {
-				echo $e->getMessage();
+			}catch (PDOException $e) {
+				error_log("DB Error in tryToUpdateExistingClientOnTable: " . $e->getMessage());
+				return false;
 			}		
 		}
 
@@ -339,14 +338,11 @@
 				 $this->statement  = $this->conn->prepare($this->query);
 				 $this->statement->bindParam(1,$pumpAttendant);
 				 $this->statement->execute();
-				 $arrayOfPumpAttendant  = array();
-
-				 while ($data  = $this->statement->fetchAll()) {
-				 	$arrayOfPumpAttendant  = $data;
-				 }
+$arrayOfPumpAttendant  = $this->statement->fetch(PDO::FETCH_ASSOC);
 				 return $arrayOfPumpAttendant;
 			} catch (Exception $e) {
-				echo $e->getMessage();
+				// Return empty array instead of echoing to prevent breaking JSON output
+				return array();
 			}
 		}		
 
@@ -370,7 +366,7 @@
 
 		public function tryToDeleteClientFromTheSystem($clientId){
 			try {
-				 $this->query  = "delete from clients where clientld	=?";
+				 $this->query  = "delete from clients where clientId	=?";
 				 $this->statement  = $this->conn->prepare($this->query);
 				 $this->statement->bindParam(1,$clientId);
 				 if ($this->statement->execute()) {
@@ -378,15 +374,16 @@
 				 }else{
 				 	return false;
 				 }
-			} catch (Exception $e) {
-				echo $e->getMessage();
+			} catch (PDOException $e) {
+				error_log("DB Error in tryToDeleteClientFromTheSystem: " . $e->getMessage());
+				return false;
 			}
-		}		
+		}	
 
 
 		public function tryToApproveClientPayment($clientId){
 			try {
-				 $this->query  = "update clients set paymentStatus='payment_approved' where clientld =?";
+				 $this->query  = "update clients set paymentStatus='payment_approved' where clientId =?";
 				 $this->statement  = $this->conn->prepare($this->query);
 				 $this->statement->bindParam(1,$clientId);
 				 if ($this->statement->execute()) {
@@ -394,8 +391,9 @@
 				 }else{
 				 	return false;
 				 }
-			} catch (Exception $e) {
-				echo $e->getMessage();
+			} catch (PDOException $e) {
+				error_log("DB Error in tryToApproveClientPayment: " . $e->getMessage());
+				return false;
 			}
 		}
 

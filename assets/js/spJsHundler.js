@@ -15,14 +15,19 @@ $(document).ready(function(){
 	            $(this).remove(); 
 	            });
 	            }, 2500);
-			}if (userPassword  =="") {
+				return false;
+			}
+			if (userPassword  =="") {
 				$('.userAssignedPassword-message').html("<div class='mb-2'></div><div class='alert alert-danger animated shake' id='sams1' style='height:45px;'><center><i> <b>Your Password Is Required</b></i></center> </div> ");
 	            window.setTimeout(function() {
 	            $("#sams1").fadeTo(2000, 0).slideUp(2000, function(){
 	            $(this).remove(); 
 	            });
 	            }, 2500);
-			}else{
+				return false;
+			}
+
+			if (username != "" && userPassword != "") {
 
 				$.ajax({
 					method : "POST",
@@ -35,6 +40,19 @@ $(document).ready(function(){
 					},
 					
 					success : function(response){
+						console.log("Response received:", response);
+						
+						if (!response || typeof response !== 'object') {
+							console.error("Invalid response format:", response);
+							$('.customized-message').html("<div class='mb-2'></div><div class='alert alert-danger animated shake' id='sams1' style='height:45px;'><center><i> <b>Server Error: Invalid Response</b></i></center> </div> ");
+							window.setTimeout(function() {
+								$("#sams1").fadeTo(2000, 0).slideUp(2000, function(){
+									$(this).remove(); 
+								});
+							}, 2500);
+							return;
+						}
+
 						let respMsgStatus  = response.status;
 						let respLoginKind  = response.loginType;
 						
@@ -44,22 +62,37 @@ $(document).ready(function(){
 								 $(".btnCover").hide();
 								 $(".btn-btnForUser").hide();
 				                 $(".customized-message").html("<center><div class='mb-3'></div><img src='icon/Loader/loader2.gif' height='40px' width='40px' style='border-radius:100px;'><br> <b class='text text-dark' style='font-size:15px;text-shadow: 6px 8px 8px #000000;'> Please Wait...</b></center>");
-				                  setTimeout("window.location.href='supervisor/supervisorDashboard.php'",4000);
-							}if (respLoginKind  == "Pump Attendant") {
+				                  setTimeout(function() {
+				                  	window.location.href = 'supervisor/supervisorDashboard.php';
+				                  }, 4000);
+							} else if (respLoginKind  == "Pump Attendant") {
 							     $(".btnCover").hide();
 								 $(".btn-btnForUser").hide();
 				                 $(".customized-message").html("<center><div class='mb-3'></div><img src='icon/Loader/loader6.gif' height='40px' width='40px' style='border-radius:100px;'><br> <b class='text text-dark' style='font-size:15px;text-shadow: 6px 8px 8px #000000;'> Please Wait...</b></center>");
-				                  setTimeout("window.location.href='user/userDashboard.php'",4000);	
+				                  setTimeout(function() {
+				                  	window.location.href = 'user/userDashboard.php';
+				                  }, 4000);	
 							}
 						
-						}if(respMsgStatus  == "Ooops_Oops") {
+						} else if(respMsgStatus  == "Ooops_Oops") {
 							$('.customized-message').html("<div class='mb-2'></div><div class='alert alert-danger animated shake' id='sams1' style='height:45px;'><center><i> <b>Ooops Invalid Credential</b></i></center> </div> ");
 				            window.setTimeout(function() {
 				            $("#sams1").fadeTo(2000, 0).slideUp(2000, function(){
 				            $(this).remove(); 
 				            });
 				            }, 2500);
+						} else {
+							console.log("Unexpected status:", respMsgStatus);
 						}
+					},
+					error: function(xhr, status, error) {
+						console.error("AJAX Error:", error, xhr.responseText);
+						$('.customized-message').html("<div class='mb-2'></div><div class='alert alert-danger animated shake' id='sams1' style='height:45px;'><center><i> <b>Connection Error: Please try again</b></i></center> </div> ");
+						window.setTimeout(function() {
+							$("#sams1").fadeTo(2000, 0).slideUp(2000, function(){
+								$(this).remove(); 
+							});
+						}, 2500);
 					}
 				});
 			}
@@ -237,7 +270,7 @@ function fetchTappedCardData(){
 		dataType: "json",
 		// data: JSON.stringify({ key: "value" }),
 		success: function(response) {
-			if(!response || response?.rfid == "") return fetchTappedCardData();
+			if(!response || response.rfid == "") return fetchTappedCardData();
 			console.log(response);
 			$(".cRechargeCard").val(response[1] && response[1]);
 			$(".cCardBalance").val(response['balance'] && response['balance']+' RWF');
