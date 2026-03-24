@@ -6,20 +6,26 @@ error_reporting(E_ALL);
 switch (@$_GET['brilliant']) {
 	case 'userCanGetLogin':
 
-	 function userloginProcess($username,$password,$loginTypes){ 
+		function userloginProcess($username,$password){ 
 
-	 	$conn  = getConnectedToServer();
-	 	if ($conn->tryToLoginAsPompiste($username,$password,$loginTypes)  == true) {
-	 		$_SESSION['pompiste_usernename'] = $username;
-	 		$message  = "welcome_dear";
-	 		$dataResponse = array("status" =>$message,"loginType" =>$loginTypes);
-	 	}else{
-	 		$message = "Ooops_Oops";
-	 		$dataResponse = array("status" =>$message);
-	 	}
-	 	echo json_encode($dataResponse);
-	 }
-	 userloginProcess($_POST['username'],$_POST['userPassword'],$_POST['loginTypes']);
+			$conn  = getConnectedToServer();
+			if ($conn->tryToLoginAsPompiste($username,$password)  == true) {
+				$userData  = $conn->selectAllInformationForPumpAttendant($username);
+				$userBranch = $userData[0]['userAssignedBranch'];
+				$userId = $userData[0]['userId'];
+				$loginTypes = $userData[0]['userRole'];
+				$_SESSION['pompiste_usernename'] = $username;
+				$_SESSION['userId'] = $userId;
+				$_SESSION['userBranch'] = $userBranch;
+				$message  = "welcome_dear";
+				$dataResponse = array("status" =>$message,"loginType" =>$loginTypes);
+			}else{
+				$message = "Ooops_Oops";
+				$dataResponse = array("status" =>$message);
+			}
+			echo json_encode($dataResponse);
+		}
+		userloginProcess($_POST['username'],$_POST['userPassword']);
 	break;	
 
 
@@ -432,7 +438,7 @@ switch (@$_GET['brilliant']) {
 
 									   },
 									   success : function(response){
-									   
+											console.error(response);
 										   let resp  = String(response);
 
 										   // window.alert(resp);
@@ -1019,18 +1025,20 @@ switch (@$_GET['brilliant']) {
 
 	case 'addRemainingFuel':
 
-		function markToDayMarkForTommorwoAttendance($fuelName,$fuelRemainingQuantity,$onPompiste){
+		function markToDayMarkForTommorwoAttendance($fuelName,$fuelRemainingQuantity,$onPompiste,$userId,$userBranch){
 			$conn  = getConnectedToServer();
-		     $toDayDate  = date("d-m-Y");
+		    $toDayDate  = date("Y-m-d");
 			// echo $onPompiste;
 
-			$data  = $conn->didThePompisteMarkTheRemainigOIfToDayAttendance($fuelName,$toDayDate,$onPompiste);
+			$data  = $conn->didThePompisteMarkTheRemainigOIfToDayAttendance($fuelName,$toDayDate,$onPompiste,$userBranch);
 
-			$dataForPompist  = $conn->tryToFetchToDaysDataBasedOnFuelsSoldedByUser($fuelName,$toDayDate,$onPompiste);
+			$dataForPompist  = $conn->tryToFetchToDaysDataBasedOnFuelsSoldedByUser($fuelName,$toDayDate,$onPompiste,$userBranch);
 
 			$totalAmount = 0;
 			foreach ($dataForPompist as $key => $value) {
-			$totalAmount  += $dataForPompist[$key]['total'];
+
+				$totalAmount  += $dataForPompist[$key]['total'];
+
 			}
 			$totalAmount;
 
@@ -1039,27 +1047,22 @@ switch (@$_GET['brilliant']) {
 			$asksByMaSelf  = $conn->didYouToDaySellToDayThisFuel($fuelName,$toDayDate,$onPompiste);
 
 			if ($asksByMaSelf > 0) {
-			   if ($data > 0) {
-			
-				echo "Dear ".$_SESSION['pompiste_usernename']." Already You Have Marked To Day Fuel ";
-				header("location:user/userDashboard.php?brilliant=viewInTank&status=alreadyRemarket&fuelName=".$fuelName);
-			}else{
-			     if ($conn->markThePomisteThatSheOrHeMarkToDayRemanining($fuelName,$fuelRemainingQuantity,$toDayDate,$totalAmount,$onPompiste) == true) {
-					header("location:user/userDashboard.php?brilliant=viewInTank&status=fuelMarkedAsSell&fuelName=".$fuelName);
+			   	if ($data > 0) {
+					echo "Dear ".$_SESSION['pompiste_usernename']." Already You Have Marked To Day Fuel ";
+					header("location:user/userDashboard.php?brilliant=viewFuelInTank&status=alreadyRemarket&fuelName=".$fuelName);
 				}else{
-					echo "<script>window.alert('Yallah SomethingWent Wrong Please Contact Admnistrator');window.location='user/userDashboard.php?brilliant=viewInTank';</script>";
+					if ($conn->markThePomisteThatSheOrHeMarkToDayRemanining($fuelName,$fuelRemainingQuantity,$toDayDate,$totalAmount,$onPompiste,$userBranch) == true) {
+						header("location:user/userDashboard.php?brilliant=viewFuelInTank&status=fuelMarkedAsSell&fuelName=".$fuelName);
+					}else{
+						echo "<script>window.alert('Yallah SomethingWent Wrong Please Contact Admnistrator');window.location='user/userDashboard.php?brilliant=viewFuelInTank';</script>";
+					}
 				}
-			}
 			}else{
-				header("location:user/userDashboard.php?brilliant=viewInTank&status=ooopNotSellAnythin&fuelName=".$fuelName);
+				header("location:user/userDashboard.php?brilliant=viewFuelInTank&status=ooopNotSellAnythin&fuelName=".$fuelName."&asksByMaSelf=".$asksByMaSelf."&toDayDate=".$toDayDate."&onPompiste=".$onPompiste);
 			}
-			
-
-
-
 
 		}
-		markToDayMarkForTommorwoAttendance(@$_GET['fuelName'],@$_GET['fuelRemainingQuantity'],@$_GET['clientAccount']);
+		markToDayMarkForTommorwoAttendance(@$_GET['fuelName'],@$_GET['fuelRemainingQuantity'],@$_GET['clientAccount'],@$_GET['userId'],@$_GET['userBranch']);
 
 	break;
 

@@ -20,13 +20,13 @@
 		}
 
 
-		public function tryToLoginAsPompiste($username,$userPassword,$loginTypes){
+		public function tryToLoginAsPompiste($username,$userPassword,$loginTypes = null){
 			try {
-				 $this->query  = "select * from users where userName =? and userPassword=? and userRole=?";
+				 $this->query  = "select * from users where userName =? and userPassword=?";
 				 $this->statement  = $this->conn->prepare($this->query);
 				 $this->statement->bindParam(1,$username);
 				 $this->statement->bindParam(2,$userPassword);
-				 $this->statement->bindParam(3,$loginTypes);
+				//  $this->statement->bindParam(3,$loginTypes);
 				 $this->statement->execute();
 				 
 				 if ($this->statement->rowCount() > 0) {
@@ -399,34 +399,52 @@
 			}
 		}
 
-
 		public function tryToAccessFuelTank($supervisorName){
 			try {
-				  $this->query  = "select * from fuelatsp where fldoneBy=?";
-				  $this->statement  = $this->conn->prepare($this->query);
-				  $this->statement->bindParam(1,$supervisorName);
-				  $this->statement->execute();
-			  $arrayOfFuels  = array();
+				$this->query  = "select * from fuelatsp  where fldoneBy =?";
+				$this->statement  = $this->conn->prepare($this->query);
+				$this->statement->bindParam(1,$supervisorName);
+				$this->statement->execute();
+				$arrayOfFuels  = array();
 
-			  while ($data  = $this->statement->fetchAll()) {
-			  	$arrayOfFuels  = $data;
-			  }
-			  return $arrayOfFuels;
+				while ($data  = $this->statement->fetchAll()) {
+					$arrayOfFuels  = $data;
+				}
+				return $arrayOfFuels;
 
 			} catch (Exception $e) {
 				echo $e->getMessage();
 			}
 		}
 
+		// public function tryToAccessFuelTank($supervisorName){
+		// 	try {
+		// 		  $this->query  = "select * from fuelatsp where fldoneBy=?";
+		// 		  $this->statement  = $this->conn->prepare($this->query);
+		// 		  $this->statement->bindParam(1,$supervisorName);
+		// 		  $this->statement->execute();
+		// 	  $arrayOfFuels  = array();
 
-		public function didThePompisteMarkTheRemainigOIfToDayAttendance($fuelName,$date,$user){
+		// 	  while ($data  = $this->statement->fetchAll()) {
+		// 	  	$arrayOfFuels  = $data;
+		// 	  }
+		// 	  return $arrayOfFuels;
+
+		// 	} catch (Exception $e) {
+		// 		echo $e->getMessage();
+		// 	}
+		// }
+
+
+		public function didThePompisteMarkTheRemainigOIfToDayAttendance($fuelName,$date,$user,$userBranch){
 			try {
 
-				  $this->query  = "select * from remaaining where fuelName=? and date=? and  user=?";
+				  $this->query  = "select * from remaaining where fuelName=? and date=? and user=? and spBranch=?";
 				  $this->statement  = $this->conn->prepare($this->query);
 				  $this->statement->bindParam(1,$fuelName);
 				  $this->statement->bindParam(2,$date);
 				  $this->statement->bindParam(3,$user);
+				  $this->statement->bindParam(4,$userBranch);
 				  $this->statement->execute();
 
 				  return $this->statement->rowCount();
@@ -437,15 +455,16 @@
 		}
 
 
-		public function markThePomisteThatSheOrHeMarkToDayRemanining($fuelName,$Quantity,$date,$totalAmount,$user){
+		public function markThePomisteThatSheOrHeMarkToDayRemanining($fuelName,$Quantity,$date,$totalAmount,$user,$userBranch){
 			try {
-				  $this->query  = "insert into remaaining set fuelName=?,Quantity=?,date=?,totalAmount=?,user=?";
+				  $this->query  = "insert into remaaining set fuelName=?,Quantity=?,date=?,totalAmount=?,user=?,spBranch=?";
 				  $this->statement  = $this->conn->prepare($this->query);
 				  $this->statement->bindParam(1,$fuelName);
 				  $this->statement->bindParam(2,$Quantity);
 				  $this->statement->bindParam(3,$date);
 				  $this->statement->bindParam(4,$totalAmount);
 				  $this->statement->bindParam(5,$user);
+				  $this->statement->bindParam(6,$userBranch);
 				  
 
 				 if ($this->statement->execute()) {
@@ -460,13 +479,14 @@
 			}
 		}
 
-		public function tryToFetchToDaysDataBasedOnFuelsSoldedByUser($fuelName,$date,$user){
+		public function tryToFetchToDaysDataBasedOnFuelsSoldedByUser($fuelName,$date,$user,$userBranch){
 			try {
-				  $this->query  = "select * from clients where fuelConsumed=? and date=? and  doneby=? and paymentStatus='payment_approved'";
+				  $this->query  = "select * from clients where fuelConsumed=? and date=? and doneby=? and spBranch=? and paymentStatus='payment_approved'";
 				  $this->statement  = $this->conn->prepare($this->query);
 				  $this->statement->bindParam(1,$fuelName);
 				  $this->statement->bindParam(2,$date);
 				  $this->statement->bindParam(3,$user);
+				  $this->statement->bindParam(4,$userBranch);
 				  $this->statement->execute();
 
 				  $arrayOfFuel  = array();
@@ -676,15 +696,16 @@
 		}		
 
 
-		public function defaultSpStation($fuelName,$flUnitPrice,$flQuantity,$flRemaining,$superUsername){
+		public function defaultSpStation($fuelName,$flUnitPrice,$flQuantity,$flRemaining,$superUsername,$appliedOn = ''){
 			try {
-				  $this->query  = "insert into fuelatsp set flName=?,flUnitPrice=?,flQuantity=?,flRemaining=?,flStatus='full_tanked',fldoneBy=?";
+				  $this->query  = "insert into fuelatsp set flName=?,flUnitPrice=?,flQuantity=?,flRemaining=?,flStatus='full_tanked',fldoneBy=?,appliedOn=?";
 				  $this->statement  = $this->conn->prepare($this->query);
 				  $this->statement->bindParam(1,$fuelName);
 				  $this->statement->bindParam(2,$flUnitPrice);
 				  $this->statement->bindParam(3,$flQuantity);
 				  $this->statement->bindParam(4,$flRemaining);
 				  $this->statement->bindParam(5,$superUsername);
+				  $this->statement->bindParam(6,$appliedOn);
 				  if ($this->statement->execute()) {
 				  	return true;
 				  }else{

@@ -1,41 +1,89 @@
 <?php
-  /**
-  * Requires the "PHP Email Form" library
-  * The "PHP Email Form" library is available only in the pro version of the template
-  * The library should be uploaded to: vendor/php-email-form/php-email-form.php
-  * For more info and help: https://bootstrapmade.com/php-email-form/
-  */
 
-  // Replace contact@example.com with your real receiving email address
-  $receiving_email_address = 'contact@example.com';
+  use PHPMailer\PHPMailer\PHPMailer;
+  use PHPMailer\PHPMailer\Exception;
 
-  if( file_exists($php_email_form = '../assets/vendor/php-email-form/php-email-form.php' )) {
-    include( $php_email_form );
-  } else {
-    die( 'Unable to load the "PHP Email Form" Library!');
+  require '../assets/vendor/PHPMailer/Exception.php';
+  require '../assets/vendor/PHPMailer/PHPMailer.php';
+  require '../assets/vendor/PHPMailer/SMTP.php';
+
+  $mail = new PHPMailer(true);
+
+  function emails($name,$email,$subject,$message){
+    return '<div class="row" style="width:100%; background-color: rgb(243, 243, 249);">
+                <!--end col-->
+                <div class="col-12">
+                    <table class="body-wrap" style="font-family: \'Roboto\', sans-serif; box-sizing: border-box; font-size: 14px; width: 100%; background-color: transparent; margin: 0;">
+                        <tr style="font-family: \'Roboto\', sans-serif; box-sizing: border-box; font-size: 14px; margin: 0;">
+                            <td style="font-family: \'Roboto\', sans-serif; box-sizing: border-box; font-size: 14px; vertical-align: top; margin: 0;" valign="top"></td>
+                            <td class="container" width="600" style="font-family: \'Roboto\', sans-serif; box-sizing: border-box; font-size: 14px; vertical-align: top; display: block !important; max-width: 600px !important; clear: both !important; margin: 0 auto;" valign="top">
+                                <div class="content" style="font-family: \'Roboto\', sans-serif; box-sizing: border-box; font-size: 14px; max-width: 600px; display: block; margin: 0 auto; padding: 20px;">
+                                    <table class="main" width="100%" cellpadding="0" cellspacing="0" itemprop="action" itemscope itemtype="http://schema.org/ConfirmAction" style="font-family: \'Roboto\', sans-serif; box-sizing: border-box; font-size: 14px; border-radius: 3px; margin: 0; border: none;">
+                                        <tr style="font-family: \'Roboto\', sans-serif; font-size: 14px; margin: 0;">
+                                            <td class="content-wrap" style="font-family: \'Roboto\', sans-serif; box-sizing: border-box; color: #495057; font-size: 14px; vertical-align: top; margin: 0;padding: 30px; box-shadow: 0 3px 15px rgba(30,32,37,.06); ;border-radius: 7px; background-color: #fff;" valign="top">
+                                                <meta itemprop="name" content="Confirm Email" style="font-family: \'Roboto\', sans-serif; box-sizing: border-box; font-size: 14px; margin: 0;" />
+                                                <table width="100%" cellpadding="0" cellspacing="0" style="font-family: \'Roboto\', sans-serif; box-sizing: border-box; font-size: 14px; margin: 0;">
+                                                    <tr style="font-family: \'Roboto\', sans-serif; box-sizing: border-box; font-size: 14px; margin: 0; border-top: 1px solid #e9ebec;">
+                                                        <td class="content-block" style="color: #878a99; text-align: left;font-family: \'Roboto\', sans-serif; box-sizing: border-box; font-size: 14px; vertical-align: top; margin: 0; padding: 0; padding-top: 15px" valign="top">
+                                                            <span style="">Name:'.$name.'<br/>
+                                                            Email:'.$email.'
+                                                        </td>
+                                                    </tr>
+                                                    <tr style="font-family: \'Roboto\', sans-serif; box-sizing: border-box; font-size: 14px; margin: 0;">
+                                                        <td class="content-block" style="font-family: \'Roboto\', sans-serif; box-sizing: border-box; font-size: 14px; vertical-align: top; margin: 0; padding: 0 0 20px;" valign="top">
+                                                            <div>
+                                                                <h6>'.$subject.'</h6>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <tr style="font-family: \'Roboto\', sans-serif; box-sizing: border-box; font-size: 14px; margin: 0;">
+                                                        <td class="content-block" style="font-family: \'Roboto\', sans-serif; color: #878a99; line-height: 1.5; box-sizing: border-box; font-size: 15px; vertical-align: top; margin: 0; padding: 0 0 24px; text-align: center;" valign="top">
+                                                            '.$message.'
+                                                        </td>
+                                                    </tr>
+
+                                                    
+                                                </table>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <div style="text-align: center; margin: 0px auto;">
+                                      <p style="font-family: \'Roboto\', sans-serif; font-size: 14px;color: #98a6ad; margin: 0px;margin-top: 15px">'.date('Y').' SP Fuel</p>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                    <!-- end table -->
+                </div>
+                <!--end col-->
+            </div><!-- end row -->';
   }
 
-  $contact = new PHP_Email_Form;
-  $contact->ajax = true;
-  
-  $contact->to = $receiving_email_address;
-  $contact->from_name = $_POST['name'];
-  $contact->from_email = $_POST['email'];
-  $contact->subject = $_POST['subject'];
+  $from_name = $_POST['name'];
+  $from_email = $_POST['email'];
+  $subject = $_POST['subject'];
+  $message = $_POST['message'];
+  $receiving_email_address = 'ngabo2001@gmail.com';;
 
-  // Uncomment below code if you want to use SMTP to send emails. You need to enter your correct SMTP credentials
-  /*
-  $contact->smtp = array(
-    'host' => 'example.com',
-    'username' => 'example',
-    'password' => 'pass',
-    'port' => '587'
-  );
-  */
+  //Server settings
+  // $mail->SMTPDebug = 2;                             // Enable verbose debug output
+  $mail->isSMTP();                                     // Set mailer to use SMTP
+  $mail->Host       = 'ceyap.org';                     // Specify main and backup SMTP servers
+  $mail->SMTPAuth   = true;                            // Enable SMTP authentication
+  $mail->Username   = 'sp@ceyap.org';                  // SMTP username
+  $mail->Password   = 'y4zdZ2qCaolj';                  // SMTP password
+  $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;     // Enable TLS encryption, `PHPMailer::ENCRYPTION_SMTPS` also accepted
+  $mail->Port       = 465;                             // TCP port to connect to 587
 
-  $contact->add_message( $_POST['name'], 'From');
-  $contact->add_message( $_POST['email'], 'Email');
-  $contact->add_message( $_POST['message'], 'Message', 10);
+  $mail->setFrom("sp@ceyap.org", "SP Fuel Web Message");
 
-  echo $contact->send();
+  $mail->addAddress($receiving_email_address, 'System Admin');
+  $mail->Subject = $subject;
+  $mail->msgHTML(emails($from_name,$from_email,$subject,$message));
+  if($mail->send()){
+    echo 'OK';
+  } else{ 
+    echo 'Sorry there was an error sending your message. Please try again later';
+  }
 ?>

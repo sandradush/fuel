@@ -7,8 +7,6 @@ $(document).ready(function(){
 			
 			let username  	  = $(".userAssignedUsername").val();
 			let userPassword  = $(".userAssignedPassword").val();
-			let loginTypes  = $(".loginTypes").val();
-
 
 			if (username  =="") {
 				$('.userAssignedUsername-message').html("<div class='mb-2'></div><div class='alert alert-danger animated shake' id='sams1' style='height:45px;'><center><i> <b>Your Username Is Required</b></i></center> </div> ");
@@ -24,13 +22,6 @@ $(document).ready(function(){
 	            $(this).remove(); 
 	            });
 	            }, 2500);
-			}if (loginTypes  =="Who Are You") {
-				$('.loginTypes-message').html("<div class='mb-2'></div><div class='alert alert-danger animated shake' id='sams1' style='height:45px;'><center><i> <b>Select Login Type</b></i></center> </div> ");
-	            window.setTimeout(function() {
-	            $("#sams1").fadeTo(2000, 0).slideUp(2000, function(){
-	            $(this).remove(); 
-	            });
-	            }, 2500);
 			}else{
 
 				$.ajax({
@@ -41,7 +32,6 @@ $(document).ready(function(){
 					data: {
 						username : username,
 						userPassword : userPassword,
-						loginTypes : loginTypes
 					},
 					
 					success : function(response){

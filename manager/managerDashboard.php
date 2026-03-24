@@ -553,83 +553,53 @@ echo "<script>window.alert('Oooops You Must Login First');window.location='../in
 		
 
 	<!-- Footer -->
-	<footer class="bg3 p-t-75 p-b-32">
+	<footer class="bg3 py-2">
 		<div class="container">
+			
 			<div class="row">
-				<div class="col-sm-6 col-lg-3 p-b-50">
-					<h4 class="stext-301 cl0 p-b-30">
-						Fuel Categories
-					</h4>
-
-					<ul>
-						<li class="p-b-10">
-							<a href="#" class="stext-107 cl7 hov-cl1 trans-04">
-								Premium
-							</a>
-						</li>
-
-						<li class="p-b-10">
-							<a href="#" class="stext-107 cl7 hov-cl1 trans-04">
-								Kerosene
-							</a>
-						</li>
-
-						<li class="p-b-10">
-							<a href="#" class="stext-107 cl7 hov-cl1 trans-04">
-								Diesel
-							</a>
-						</li>
-
-						<li class="p-b-10">
-							<a href="#" class="stext-107 cl7 hov-cl1 trans-04">
-								Petroleum
-							</a>
-						</li>
-					</ul>
-				</div>
-
-				<div class="col-sm-6 col-lg-3 p-b-50">
-					<h4 class="stext-301 cl0 p-b-30">
-						Help
-					</h4>
-
-					<ul>
-						<li class="p-b-10">
-							<a href="#" class="stext-107 cl7 hov-cl1 trans-04">
-								Track Order
-							</a>
-						</li>
-
-						<li class="p-b-10">
-							<a href="#" class="stext-107 cl7 hov-cl1 trans-04">
-								Sell 
-							</a>
-						</li>
-
-						<li class="p-b-10">
-							<a href="#" class="stext-107 cl7 hov-cl1 trans-04">
-								Shipping
-							</a>
-						</li>
-
-						<li class="p-b-10">
-							<a href="#" class="stext-107 cl7 hov-cl1 trans-04">
-								Return
-							</a>
-						</li>
-					</ul>
-				</div>
-
-				<div class="col-sm-6 col-lg-3 p-b-50">
-					<h4 class="stext-301 cl0 p-b-30">
+				<div class="col-md-4">
+					<h4 class="stext-301 cl0 pb-2">
 						GET IN TOUCH
 					</h4>
 
 					<p class="stext-107 cl7 size-201">
-						Any questions? Let us know in An Sp Station , Kigali , Musanze, Rubavu District or call us on (+250) 789239908
+						Any questions? Let us know in An Sp Station , Kigali , Rwanda, Kanombe District or call us on (+250) 783630040
 					</p>
+					
+				</div>
 
-					<div class="p-t-27">
+				<div class="col-md-4">
+					<div class="flex-c-m flex-w py-3">
+						<a href="#" class="m-all-1">
+							<img src="../icon/icon-pay-01.png" width="50" alt="ICON-PAY">
+						</a>
+
+						<a href="#" class="m-all-1">
+							<img src="../icon/icon-pay-02.png" width="50" alt="ICON-PAY">
+						</a>
+
+						<a href="#" class="m-all-1">
+							<img src="../icon/icon-pay-03.png" width="50" alt="ICON-PAY">
+						</a>
+
+						<a href="#" class="m-all-1">
+							<img src="../icon/icon-pay-04.png" width="50" alt="ICON-PAY">
+						</a>
+
+						<a href="#" class="m-all-1">
+							<img src="../icon/icon-pay-05.png" width="50" alt="ICON-PAY">
+						</a>
+					</div>
+
+					<p class="stext-107 cl6 txt-center">
+						<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+						<b class="text text-white">&copy; Copyright</b> <strong><span><b style="color: skyblue;text-shadow: 1px 1px #ffffff;">Société</b> <b style="color: yellow;text-shadow: 1px 1px #000;">Pétrolière</b> (<b style="color: skyblue;text-shadow: 1px 1px #ffffff;">S</b><b  style="color: yellow;text-shadow: 1px 1px #000;">P</b>)</span></strong>.
+
+					</p>
+				</div>
+
+				<div class="col-md-4">
+					<div class="p-t-27 text-right">
 						<a href="#" class="fs-18 cl7 hov-cl1 trans-04 m-r-16">
 							<i class="fa fa-facebook"></i>
 						</a>
@@ -642,36 +612,15 @@ echo "<script>window.alert('Oooops You Must Login First');window.location='../in
 							<i class="fa fa-pinterest-p"></i>
 						</a>
 					</div>
-				</div>
+					<p class="stext-107 cl6 text-right">
+						<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+						Designed by <a href="http://sp.co.rw/" target="_blank">UMUTONIWASE Diane</a>
 
-				<div class="col-sm-6 col-lg-3 p-b-50">
-					<h4 class="stext-301 cl0 p-b-30">
-						Newsletter
-					</h4>
-
-					<form>
-						<div class="wrap-input1 w-full p-b-4">
-							<input class="input1 bg-none plh1 stext-107 cl7" type="text" name="email" placeholder="managersprw@gmail.com">
-							<div class="focus-input1 trans-04"></div>
-						</div>
-
-						<div class="p-t-18">
-							<button class="flex-c-m stext-101 cl0 size-103 bg1 bor1 hov-btn2 p-lr-15 trans-04">
-								Subscribe
-							</button>
-						</div>
-					</form>
+					</p>
 				</div>
 			</div>
 
-			<div class="p-t-40">
-				
-				<p class="stext-107 cl6 txt-center">
-					<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-					<b class="text text-white">&copy; Copyright</b> <strong><span><b style="color: skyblue;text-shadow: 1px 1px #ffffff;">Société</b> <b style="color: yellow;text-shadow: 1px 1px #000;">Pétrolière</b> (<b style="color: skyblue;text-shadow: 1px 1px #ffffff;">S</b><b  style="color: yellow;text-shadow: 1px 1px #000;">P</b>)</span></strong>. <b class="text text-white">All Rights Reserved<b/> <div class="mb-2"></div> <center>Designed by <a href="www.ginnovahub.com">JC MISIGARO</a></center>
-
-				</p>
-			</div>
+			
 		</div>
 	</footer>
 
