@@ -457,16 +457,24 @@
             $.ajax({
                 method: "POST",
                 url: "spHundler.php?brilliant=LoginAsManager",
+                dataType: "json",
                 data: { username: "manager", passwordForManager: passwordForManager },
                 success: function (response) {
-                    if (String(response) == "welcome_dear_Mananager") {
+                    if (response && response.status === "welcome_dear_Mananager") {
                         $("#mp_btn_cover").hide();
                         $("#mp_msg_general").html("<center><div class='mb-3'></div><img src='icon/Loader/Spinning_arrows.gif' height='40px' width='40px' style='border-radius:100px;'><br> <b class='text text-dark' style='font-size:15px;text-shadow: 6px 8px 8px #000000;'> Please Wait...</b></center>");
-                        setTimeout("window.location.href='manager/managerDashboard.php'", 4000);
-                    } else if (String(response) == "Ooops_Invalid_Password") {
+                        setTimeout(function() { window.location.href='manager/managerDashboard.php'; }, 4000);
+                    } else if (response && response.status === "Ooops_Invalid_Password") {
                         $('#mp_msg_pwd').html("<div class='mb-2'></div><div class='alert alert-warning animated shake' style='height:45px;'><center><i> <b>Ooops Invalid Manager Password</b></i></center></div> ");
                         setTimeout(() => $('#mp_msg_pwd').html(''), 2500);
+                    } else {
+                        $('#mp_msg_pwd').html("<div class='mb-2'></div><div class='alert alert-danger animated shake' style='height:45px;'><center><i> <b>Unexpected server response</b></i></center></div> ");
+                        setTimeout(() => $('#mp_msg_pwd').html(''), 2500);
                     }
+                },
+                error: function(xhr, status, error) {
+                    $('#mp_msg_pwd').html("<div class='mb-2'></div><div class='alert alert-danger animated shake' style='height:45px;'><center><i> <b>Connection Error: Please try again</b></i></center></div> ");
+                    setTimeout(() => $('#mp_msg_pwd').html(''), 2500);
                 }
             });
         });
